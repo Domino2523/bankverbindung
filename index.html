@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bankverbindung · Flashmöpp</title>
+<style>
+	body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f6f3; color: #111411;
+		font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif; }
+	main { max-width: 420px; padding: 24px; text-align: center; }
+	a { display: inline-block; margin-top: 16px; padding: 12px 18px; border-radius: 12px; background: #8dc63f;
+		color: #1c2a0c; font-weight: 600; text-decoration: none; }
+	p { color: #5c6158; }
+</style>
+</head>
+<body>
+<main>
+	<h1>Bankfreigabe erhalten</h1>
+	<p id="text">Einen Moment – es geht zurück zur Buchhaltung …</p>
+	<a id="weiter" href="#" hidden>Zur Buchhaltung</a>
+</main>
+<script>
+	// Nach der Bankfreigabe leitet Enable Banking hierher (https ist Pflicht). Diese Seite gibt den
+	// Freigabe-Code nur an die eigene Buchhaltung weiter. Ziele sind fest vorgegeben (keine offene
+	// Weiterleitung); welches gemeint ist, steht vorn im "state" ("dev-…").
+	var ZIELE = {
+		dev: "http://192.168.178.42:8090/buchhaltung/bank",
+	};
+	var suche = new URLSearchParams(window.location.search);
+	var kennung = (suche.get("state") || "dev-").split("-")[0];
+	var ziel = ZIELE[kennung] || ZIELE.dev;
+	var adresse = ziel + "?" + suche.toString();
+	var knopf = document.getElementById("weiter");
+	knopf.href = adresse;
+	knopf.hidden = false;
+	if (suche.get("code") || suche.get("error")) {
+		window.location.replace(adresse);
+	} else {
+		document.getElementById("text").textContent = "Hier gibt es nichts zu sehen.";
+		knopf.hidden = true;
+	}
+</script>
+</body>
+</html>
