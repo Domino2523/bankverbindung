@@ -26,6 +26,7 @@
 	// Weiterleitung); welches gemeint ist, steht vorn im "state" ("dev-…").
 	var ZIELE = {
 		dev: "http://192.168.178.42:8090/buchhaltung/bank",
+		flashmoepp: "https://flashmoepp.domistudio.de/buchhaltung/bank",
 	};
 	var suche = new URLSearchParams(window.location.search);
 	var kennung = (suche.get("state") || "dev-").split("-")[0];
